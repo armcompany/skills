@@ -1,5 +1,5 @@
 ---
-name: armsell-vendas
+name: armsell-sales
 description: Base de conhecimento de vendas do ArmSell. Use para vendas consultivas, discovery, negociação, influência ética, ofertas, prospecção, pipeline e conversas comerciais.
 ---
 

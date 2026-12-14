@@ -1,5 +1,5 @@
 ---
-name: armsell-cerebro
+name: armsell-brain
 description: "Hub de decisão para aplicar em conjunto as skills ArmSell de finanças, marketing, vendas, estratégia, liderança e psicologia. Use para enquadrar problemas de negócio, escolher referências e coordenar decisões entre áreas."
 ---
 
@@ -18,12 +18,12 @@ Exemplos de pedido: “Avalie se devemos lançar este produto”; “Monte um pl
 
 ## Skills de domínio
 
-- [Finanças](../armsell-financas/SKILL.md) — capital, valuation, risco, caixa e finanças pessoais.
+- [Finanças](../armsell-finance/SKILL.md) — capital, valuation, risco, caixa e finanças pessoais.
 - [Marketing](../armsell-marketing/SKILL.md) — posicionamento, público, mensagem, aquisição, crescimento e retenção.
-- [Vendas](../armsell-vendas/SKILL.md) — discovery, ofertas, negociação, prospecção e pipeline.
-- [Estratégia](../armsell-estrategia/SKILL.md) — competição, modelo de negócio, inovação, operação e escala.
-- [Liderança](../armsell-lideranca/SKILL.md) — equipes, objetivos, confiança, comunicação e execução.
-- [Psicologia](../armsell-psicologia/SKILL.md) — comportamento, hábitos, decisões, influência e aprendizagem.
+- [Vendas](../armsell-sales/SKILL.md) — discovery, ofertas, negociação, prospecção e pipeline.
+- [Estratégia](../armsell-strategy/SKILL.md) — competição, modelo de negócio, inovação, operação e escala.
+- [Liderança](../armsell-leadership/SKILL.md) — equipes, objetivos, confiança, comunicação e execução.
+- [Psicologia](../armsell-psychology/SKILL.md) — comportamento, hábitos, decisões, influência e aprendizagem.
 
 ## Roteiro de decisão
 

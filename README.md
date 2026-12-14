@@ -7,13 +7,13 @@ This repository is the aggregate distribution catalog; individual source reposit
 |---|---|
 | `agentic-software-factory` | Aggregate package |
 | `arm-develop-docs` | Source: `armcompany/arm-docs-skill`; current version 1.3.0 |
-| `armsell-financas` | ArmSell category skill; 25 readable book chapters |
+| `armsell-finance` | ArmSell category skill; 25 readable book chapters |
 | `armsell-marketing` | ArmSell category skill; 13 readable book chapters; 1 source pending text extraction |
-| `armsell-vendas` | ArmSell category skill; 10 readable book chapters; 2 sources pending text extraction |
-| `armsell-estrategia` | ArmSell category skill; 15 unique book chapters |
-| `armsell-lideranca` | ArmSell category skill; 8 readable book chapters; 1 source pending text extraction |
-| `armsell-psicologia` | ArmSell category skill; 12 unique readable book chapters; 1 source pending text extraction; Nudge coverage partial |
-| `armsell-cerebro` | ArmSell meta-skill; decision map, cross-domain patterns, and framework index |
+| `armsell-sales` | ArmSell category skill; 10 readable book chapters; 2 sources pending text extraction |
+| `armsell-strategy` | ArmSell category skill; 15 unique book chapters |
+| `armsell-leadership` | ArmSell category skill; 8 readable book chapters; 1 source pending text extraction |
+| `armsell-psychology` | ArmSell category skill; 12 unique readable book chapters; 1 source pending text extraction; Nudge coverage partial |
+| `armsell-brain` | ArmSell meta-skill; decision map, cross-domain patterns, and framework index |
 | `coding-worker` | Source: `armcompany/arm-coding-worker-skill` |
 | `design-engineering` | Aggregate package |
 | `design-system-engineering` | Source: `armcompany/arm-design-system-skill` |

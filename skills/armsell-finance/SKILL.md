@@ -1,5 +1,5 @@
 ---
-name: armsell-financas
+name: armsell-finance
 description: Base de conhecimento financeiro do ArmSell. Use ao avaliar investimentos, valuation, finanças corporativas e pessoais, economia, empreendedorismo, dividendos, risco e comportamento financeiro.
 ---
 

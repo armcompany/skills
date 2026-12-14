@@ -1,5 +1,5 @@
 ---
-name: armsell-lideranca
+name: armsell-leadership
 description: Base de conhecimento de liderança do ArmSell. Use para gestão de equipes, comunicação, objetivos, confiança, tomada de decisão, crise, resiliência e execução.
 ---
 

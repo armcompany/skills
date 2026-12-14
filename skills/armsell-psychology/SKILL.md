@@ -1,5 +1,5 @@
 ---
-name: armsell-psicologia
+name: armsell-psychology
 description: "Referência prática de psicologia e comportamento baseada em 12 livros do acervo ArmSell. Use para refletir sobre hábitos, decisões, influência, empatia, aprendizagem e responsabilidade, preservando contexto, evidência e autonomia."
 ---
 

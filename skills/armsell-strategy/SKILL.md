@@ -1,5 +1,5 @@
 ---
-name: armsell-estrategia
+name: armsell-strategy
 description: Base de conhecimento de estratégia e negócios do ArmSell. Use para competição, inovação, startups, crescimento, operação, liderança, decisões organizacionais e validação de modelos.
 ---
 
