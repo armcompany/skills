@@ -1,5 +1,5 @@
 ---
-name: arm-develop-prd
+name: arm-develop-docs
 description: Produzir documentos corporativos da ARM Develop — PRDs, propostas, NDAs e minutas de contratos — seguindo o padrão editorial da referência visual canônica, com logo oficial e diagramação A4 vertical.
 ---
 
@@ -7,7 +7,7 @@ description: Produzir documentos corporativos da ARM Develop — PRDs, propostas
 
 **Versão:** 1.3.0
 
-Esta versão ampla substitui a skill restrita a PRDs v1.2. O nome `arm-develop-prd` foi mantido para preservar chamadas existentes.
+Esta skill apoia a produção de documentos corporativos da ARM Develop. O identificador anterior `arm-develop-prd` foi renomeado para `arm-develop-docs`; pedidos e prompts antigos com o nome anterior devem ser atendidos por esta skill.
 
 ## Regra principal (não negociável)
 A referência VISUAL CANÔNICA é `assets/ARM_PRD_Licitacoes_Editorial_REFERENCIA.pdf` (28 páginas). **Não usar a amostra antiga de 3 páginas nem a skill v1.1 como matriz visual.** Não basta usar cores parecidas: reproduzir a gramática de layout observada no PDF, adaptando o conteúdo de cada projeto. Conferir capa, páginas textuais, tabelas, diagramas e rodapés diretamente no PDF.
@@ -53,4 +53,4 @@ Além de PRD, suportar: NDA bilateral/unilateral; contrato de prestação de ser
 Aplicar o MESMO PDF canônico e logo circular da v1.2; preservar capa grafite, miolo branco, hierarquia, cabeçalho, rodapé e paginação. Para contratos, privilegiar numeração hierárquica de cláusulas, texto corrido legível, quadros-resumo discretos, tabelas de anexos e campos de assinatura. Sem cards decorativos, emojis, frases genéricas, ou cláusulas inventadas como obrigações aprovadas. Modelos com [CAMPOS A PREENCHER] e cláusulas opcionais claramente identificadas.
 
 ## Comando
-`Use a skill arm-develop-prd v1.3 e os arquivos de referência em assets/references/templates para criar [PRD, proposta, NDA ou contrato] de [produto/projeto], A4 vertical, seguindo a identidade visual ARM. Para PRD, inclua requisitos verificáveis, arquitetura, diagramas e critérios de aceite. Entregue PDF e, se solicitado, DOCX.`
+`Use a skill arm-develop-docs v1.3 e os arquivos de referência em assets/references/templates para criar [PRD, proposta, NDA ou contrato] de [produto/projeto], A4 vertical, seguindo a identidade visual ARM. Para PRD, inclua requisitos verificáveis, arquitetura, diagramas e critérios de aceite. Entregue PDF e, se solicitado, DOCX.`

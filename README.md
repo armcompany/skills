@@ -6,7 +6,7 @@ This repository is the aggregate distribution catalog; individual source reposit
 | Skill | Source / notes |
 |---|---|
 | `agentic-software-factory` | Aggregate package |
-| `arm-develop-prd` | Source: `armcompany/arm-docs-skill`; current version 1.3.0 |
+| `arm-develop-docs` | Source: `armcompany/arm-docs-skill`; current version 1.3.0 |
 | `coding-worker` | Source: `armcompany/arm-coding-worker-skill` |
 | `design-engineering` | Aggregate package |
 | `design-system-engineering` | Source: `armcompany/arm-design-system-skill` |
