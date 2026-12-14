@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "skill",
+    "change",
+    "policy",
+    "gates",
+    "evidence",
+    "result"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "skill": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "distributionHash"
+      ],
+      "properties": {
+        "id": {
+          "const": "arm-experience-engineering"
+        },
+        "version": {
+          "type": "string"
+        },
+        "distributionHash": {
+          "type": "string",
+          "pattern": "^sha256:"
+        }
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": [
+        "platform",
+        "type",
+        "commit",
+        "files"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ]
+          }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "version",
+        "sha256"
+      ]
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "PASS",
+          "FAIL",
+          "NOT_APPLICABLE",
+          "WAIVED"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "gate",
+          "tool",
+          "result",
+          "commit",
+          "files",
+          "report",
+          "sha256",
+          "timestamp"
+        ],
+        "properties": {
+          "gate": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "result": {
+            "const": "PASS"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "report": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "result": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_APPLICABLE",
+        "WAIVED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

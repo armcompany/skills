@@ -1,0 +1,2 @@
+:root { --motion-fast: 120ms; --motion-normal: 240ms; --motion-slow: 400ms; --motion-cinematic: 800ms; }
+@media (prefers-reduced-motion: reduce) { :root { --motion-cinematic: 1ms; } }

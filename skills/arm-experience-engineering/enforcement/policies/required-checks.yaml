@@ -1,0 +1,13 @@
+required_status_checks:
+  - arm/experience-policy
+  - arm/skill-compliance
+  - arm/design-system
+  - arm/visual-validation
+  - arm/accessibility
+  - arm/performance
+  - arm/engineering
+  - arm/security
+branch_protection:
+  require_all_checks: true
+  require_independent_approval_for_governance_files: true
+  administrator_configuration_required: true

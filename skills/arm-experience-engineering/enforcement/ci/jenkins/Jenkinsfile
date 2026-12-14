@@ -1,0 +1,16 @@
+pipeline {
+  agent any
+  stages {
+    stage("arm/experience-policy") {
+      steps {
+        sh "python3 -m pip install PyYAML"
+        sh "python3 .arm/experience/cli/arm_experience.py validate --mode strict --base origin/main --head HEAD --project ."
+      }
+    }
+    // Add project-specific build, visual, accessibility, performance and security checks.
+  }
+}
+
+# Before final validation, run project tools to emit normalized .arm/evidence/*.json reports, then call:
+# python .arm/experience/cli/arm_experience.py evidence --generate --platform <target> --base <base> --head <commit>
+# Missing reports intentionally fail closed.

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "experience"
+  ],
+  "properties": {
+    "experience": {
+      "type": "object",
+      "required": [
+        "platform",
+        "targets",
+        "product_type",
+        "audience",
+        "implementation",
+        "architecture",
+        "operating_systems",
+        "devices",
+        "native_capabilities",
+        "graphics",
+        "motion",
+        "requirements",
+        "design_system",
+        "governance"
+      ]
+    }
+  }
+}

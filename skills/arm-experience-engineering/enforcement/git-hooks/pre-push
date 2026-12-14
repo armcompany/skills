@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 "$(git rev-parse --show-toplevel)/.arm/experience/cli/arm_experience.py" validate --mode strict --project "$(git rev-parse --show-toplevel)" --base "@{u}" --head HEAD

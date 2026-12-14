@@ -1,0 +1,18 @@
+id: SCREEN-XXX
+purpose: ""
+journey: ""
+entry: ""
+initial_state: ""
+states: [loading, empty, success, error, offline]
+hierarchy: []
+components: []
+interactions: []
+gestures: []
+motion: []
+transitions: []
+navigation: []
+haptics: []
+accessibility: []
+performance_budgets: []
+acceptance_criteria: []
+evidence: []

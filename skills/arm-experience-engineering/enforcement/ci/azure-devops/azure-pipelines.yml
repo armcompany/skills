@@ -1,0 +1,13 @@
+trigger: [main]
+pr: [main]
+pool: { vmImage: ubuntu-latest }
+steps:
+  - task: UsePythonVersion@0
+    inputs: { versionSpec: "3.12" }
+  - script: pip install PyYAML && python .arm/experience/cli/arm_experience.py validate --mode strict --base origin/main --head HEAD --project .
+    displayName: arm/experience-policy
+# Add platform build and real browser/device evidence jobs. Require them in branch policy.
+
+# Before final validation, run project tools to emit normalized .arm/evidence/*.json reports, then call:
+# python .arm/experience/cli/arm_experience.py evidence --generate --platform <target> --base <base> --head <commit>
+# Missing reports intentionally fail closed.

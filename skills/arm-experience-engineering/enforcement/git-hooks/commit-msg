@@ -1,0 +1,3 @@
+#!/bin/sh
+msg=$(cat "$1")
+case "$msg" in *\#*|*ARM-*) exit 0 ;; *) echo "Experience policy: add ticket/reference metadata when applicable." >&2; exit 1 ;; esac

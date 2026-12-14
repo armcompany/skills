@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+root=$(git rev-parse --show-toplevel)
+cli="$root/.arm/experience/cli/arm_experience.py"
+python3 "$cli" check-policy --project "$root"
+python3 "$cli" classify --project "$root" --staged --base HEAD --head HEAD

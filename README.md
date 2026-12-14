@@ -6,6 +6,7 @@ This repository is the aggregate distribution catalog; individual source reposit
 | Skill | Source / notes |
 |---|---|
 | `agentic-software-factory` | Aggregate package |
+| `arm-experience-engineering` | ARM Develop Web/Mobile experience engineering and AECF governance; v2.0.0 |
 | `arm-develop-docs` | Source: `armcompany/arm-docs-skill`; current version 1.3.0 |
 | `armsell-finance` | ArmSell category skill; 25 readable book chapters |
 | `armsell-marketing` | ArmSell category skill; 13 readable book chapters; 1 source pending text extraction |

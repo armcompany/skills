@@ -1,0 +1,10 @@
+waivers:
+  - waiver:
+      id: ARM-WAIVER-001
+      ticket: "<ticket-id>"
+      gate: performance
+      justification: "<why, impact, mitigation>"
+      requested_by: "<requester>"
+      approved_by: "<authorized-reviewer>"
+      expires_at: "<RFC3339 timestamp>"
+      scope: ["<affected/path>" ]

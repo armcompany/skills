@@ -1,0 +1,12 @@
+arm:experience-policy:
+  image: python:3.12
+  before_script: ["pip install PyYAML"]
+  script:
+    - python .arm/experience/cli/arm_experience.py validate --mode strict --base "$CI_MERGE_REQUEST_DIFF_BASE_SHA" --head "$CI_COMMIT_SHA" --project .
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+# Add project-native build, visual, accessibility, performance and security jobs.
+
+# Before final validation, run project tools to emit normalized .arm/evidence/*.json reports, then call:
+# python .arm/experience/cli/arm_experience.py evidence --generate --platform <target> --base <base> --head <commit>
+# Missing reports intentionally fail closed.

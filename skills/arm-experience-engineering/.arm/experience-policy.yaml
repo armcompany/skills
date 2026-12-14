@@ -1,0 +1,15 @@
+version: 2
+skill:
+  id: arm-experience-engineering
+  required: true
+  minimum_version: "2.0.0"
+  distribution_hash: "c453f1e759db4164cfa2b383e71d994117a09e5b1d6b09b40bc31b062771a96a"
+enforcement:
+  mode: strict
+  fail_closed: true
+scope:
+  platforms: [web, ios, android, react-native, flutter, kotlin-multiplatform]
+  change_types: [ui, ux, motion, navigation, design-system, graphics, shaders, screen, fold, asset]
+required_gates: [discovery, design-system, visual-validation, accessibility, performance, engineering, security]
+evidence: {required: true, bind_to_commit: true, verify_policy_version: true}
+exceptions: {enabled: true, require_approval: true, require_expiration: true, require_justification: true}

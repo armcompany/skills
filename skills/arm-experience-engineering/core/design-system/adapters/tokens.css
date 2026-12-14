@@ -1,0 +1,2 @@
+:root { --color-canvas:#fff; --color-surface:#f7f7fa; --color-text:#121212; --color-accent:#4f46e5; --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --radius-small:4px; --radius-medium:10px; --radius-large:20px; --motion-fast:120ms; --motion-normal:240ms; --motion-slow:400ms; --motion-cinematic:800ms; }
+@media (prefers-color-scheme: dark) { :root { --color-canvas:#101116; --color-surface:#1a1b22; --color-text:#f6f6fa; --color-accent:#a5a3ff; } }

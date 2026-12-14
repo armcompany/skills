@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "skill",
+    "enforcement",
+    "scope",
+    "required_gates",
+    "evidence",
+    "exceptions"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "skill": {
+      "type": "object",
+      "required": [
+        "id",
+        "required",
+        "minimum_version",
+        "distribution_hash"
+      ],
+      "properties": {
+        "id": {
+          "const": "arm-experience-engineering"
+        },
+        "required": {
+          "const": true
+        },
+        "minimum_version": {
+          "type": "string"
+        },
+        "distribution_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "enforcement": {
+      "type": "object",
+      "required": [
+        "mode",
+        "fail_closed"
+      ],
+      "properties": {
+        "mode": {
+          "const": "strict"
+        },
+        "fail_closed": {
+          "const": true
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "platforms",
+        "change_types"
+      ],
+      "properties": {
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "change_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "required_gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "required",
+        "bind_to_commit",
+        "verify_policy_version"
+      ],
+      "properties": {
+        "required": {
+          "const": true
+        },
+        "bind_to_commit": {
+          "const": true
+        },
+        "verify_policy_version": {
+          "const": true
+        }
+      }
+    },
+    "exceptions": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "require_approval",
+        "require_expiration",
+        "require_justification"
+      ],
+      "properties": {
+        "enabled": {
+          "const": true
+        },
+        "require_approval": {
+          "const": true
+        },
+        "require_expiration": {
+          "const": true
+        },
+        "require_justification": {
+          "const": true
+        }
+      }
+    }
+  }
+}

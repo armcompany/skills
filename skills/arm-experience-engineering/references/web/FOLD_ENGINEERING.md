@@ -1,0 +1,3 @@
+# Web Fold Engineering
+
+Treat each meaningful viewport segment as a fold contract with purpose, hierarchy, content, action, states, responsive behavior and acceptance evidence. Maintain semantic document order across folds. Test at actual supported viewport heights, including browser chrome/zoom where relevant. A cinematic hero must expose its essential content and action without waiting for long motion. Scroll-linked transitions must not trap scroll, hide focus, or make content unreachable; provide reduced-motion/static behavior. Treat each fold as one part of the full page journey, not a disconnected poster.
