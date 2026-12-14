@@ -11,6 +11,7 @@ This repository is the aggregate distribution catalog; individual source reposit
 | `armsell-marketing` | ArmSell category skill; 13 readable book chapters; 1 source pending text extraction |
 | `armsell-vendas` | ArmSell category skill; 10 readable book chapters; 2 sources pending text extraction |
 | `armsell-estrategia` | ArmSell category skill; 15 unique book chapters |
+| `armsell-lideranca` | ArmSell category skill; 8 readable book chapters; 1 source pending text extraction |
 | `coding-worker` | Source: `armcompany/arm-coding-worker-skill` |
 | `design-engineering` | Aggregate package |
 | `design-system-engineering` | Source: `armcompany/arm-design-system-skill` |
