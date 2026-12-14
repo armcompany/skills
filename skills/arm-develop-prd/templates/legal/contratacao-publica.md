@@ -1,0 +1,18 @@
+# MINUTA DE APOIO — CONTRATAÇÃO COM ENTE PÚBLICO
+
+> MODELO EDITORIAL ARM DEVELOP • BRASIL • MINUTA PARA ADAPTAÇÃO E REVISÃO JURÍDICA
+
+ATENÇÃO — modelo de apoio; não substituir edital, termo de referência ou minuta oficial. Validar Lei 14.133/2021 e regulamentos do ente.
+1. IDENTIFICAÇÃO — órgão, contratado, processo, edital, fundamento legal e autorização.
+2. OBJETO E VINCULAÇÃO — edital, proposta vencedora, TR e anexos.
+3. REGIME DE EXECUÇÃO, PRAZOS E GESTÃO/FISCALIZAÇÃO.
+4. PREÇO, DOTAÇÃO, REAJUSTE/REPACTUAÇÃO E PAGAMENTO.
+5. GARANTIAS, RECEBIMENTO PROVISÓRIO/DEFINITIVO E ACEITE.
+6. OBRIGAÇÕES, RESPONSABILIDADES, SANÇÕES E HIPÓTESES DE EXTINÇÃO.
+7. ALTERAÇÕES CONTRATUAIS E EQUILÍBRIO ECONÔMICO-FINANCEIRO.
+8. SEGURANÇA, LGPD, SIGILO, TRANSPARÊNCIA E PUBLICIDADE.
+9. PROPRIEDADE INTELECTUAL, CÓDIGO-FONTE E TRANSFERÊNCIA DE CONHECIMENTO CONFORME EDITAL.
+10. FORO, PUBLICAÇÃO E ASSINATURAS.
+CHECKLIST — conferir todas as cláusulas obrigatórias, edital, TR, parecer jurídico e atos de autorização.
+
+**Campos de assinatura:** [LOCAL], [DATA], [REPRESENTANTES], [TESTEMUNHAS, SE APLICÁVEL].

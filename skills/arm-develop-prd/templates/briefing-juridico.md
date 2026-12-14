@@ -1,0 +1,13 @@
+# Briefing jurídico/comercial ARM Develop
+Tipo de instrumento: [NDA / prestação / proposta / contrato privado / contrato administrativo / PPP]
+Partes e qualificação: [ ]
+País/estado e jurisdição: [ ]
+Objeto e resultado esperado: [ ]
+Documentos vinculantes (PRD, edital, TR, proposta): [ ]
+Escopo, exclusões e anexos: [ ]
+Preço, moeda, tributos, reajuste: [ ]
+Prazos, marcos, aceite, SLA: [ ]
+Dados pessoais, IP, software preexistente, licenças: [ ]
+Responsabilidades, seguros, limites e garantias: [ ]
+Rescisão, transição, disputas: [ ]
+Pendências para jurídico: [ ]
