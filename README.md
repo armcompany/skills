@@ -10,6 +10,7 @@ This repository is the aggregate distribution catalog; individual source reposit
 | `armsell-financas` | ArmSell category skill; 25 readable book chapters |
 | `armsell-marketing` | ArmSell category skill; 13 readable book chapters; 1 source pending text extraction |
 | `armsell-vendas` | ArmSell category skill; 10 readable book chapters; 2 sources pending text extraction |
+| `armsell-estrategia` | ArmSell category skill; 15 unique book chapters |
 | `coding-worker` | Source: `armcompany/arm-coding-worker-skill` |
 | `design-engineering` | Aggregate package |
 | `design-system-engineering` | Source: `armcompany/arm-design-system-skill` |
