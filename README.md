@@ -7,6 +7,8 @@ This repository is the aggregate distribution catalog; individual source reposit
 |---|---|
 | `agentic-software-factory` | Aggregate package |
 | `arm-develop-docs` | Source: `armcompany/arm-docs-skill`; current version 1.3.0 |
+| `armsell-financas` | ArmSell category skill; 25 readable book chapters |
+| `armsell-marketing` | ArmSell category skill; 13 readable book chapters; 1 source pending text extraction |
 | `coding-worker` | Source: `armcompany/arm-coding-worker-skill` |
 | `design-engineering` | Aggregate package |
 | `design-system-engineering` | Source: `armcompany/arm-design-system-skill` |
