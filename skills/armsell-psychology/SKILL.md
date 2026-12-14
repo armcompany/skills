@@ -1,6 +1,6 @@
 ---
 name: armsell-psychology
-description: "Referência prática de psicologia e comportamento baseada em 12 livros do acervo ArmSell. Use para refletir sobre hábitos, decisões, influência, empatia, aprendizagem e responsabilidade, preservando contexto, evidência e autonomia."
+description: "Referência prática de psicologia e comportamento baseada em 13 livros do acervo ArmSell. Use para refletir sobre hábitos, decisões, influência, empatia, aprendizagem e responsabilidade, preservando contexto, evidência e autonomia."
 ---
 
 # ArmSell — Psychology and Behavior
@@ -31,6 +31,7 @@ Carregue este índice para localizar uma abordagem; abra o capítulo indicado an
 | [ch10](chapters/ch10-poder-habito-duhigg.md) | O Poder do Hábito | deixa, rotina, recompensa |
 | [ch11](chapters/ch11-rapido-devagar-kahneman.md) | Rápido e Devagar | heurísticas, vieses, decisão |
 | [ch12](chapters/ch12-maestria-greene.md) | Maestria | aprendizagem, prática, maestria |
+| [ch13](chapters/ch13-habitos-atomicos-clear.md) | Hábitos Atómicos — James Clear | Four Laws, identidade, Two-Minute Rule |
 
 ## Índice de tópicos
 - **Apreciação e influência** → ch04, ch05
@@ -39,13 +40,16 @@ Carregue este índice para localizar uma abordagem; abra o capítulo indicado an
 - **Autorresponsabilidade** → ch01, ch09
 - **Decisão e vieses** → ch08, ch11
 - **Empatia e escuta** → ch04, ch05
-- **Hábitos** → ch07, ch09, ch10
+- **Hábitos** → ch07, ch09, ch10, ch13
+- **Hábitos baseados em identidade** → ch13
+- **Four Laws of Behavior Change** → ch13
+- **Two-Minute Rule e Habit Stacking** → ch13
 - **Influência ética** → ch02, ch04, ch08
 - **Maestria e prática** → ch06, ch07, ch12
 - **Significado e ação** → ch01, ch09
 
-## Arquivo pendente
-*Hábitos Atômicos* — James Clear: o PDF do acervo não contém camada textual legível. Não foi processado nem complementado por OCR; não atribua frameworks a essa fonte com base nesta skill.
+## Limite de fonte
+O PDF de *Hábitos Atómicos* usado no ch13 identifica-se como material-resumo produzido por Bookey; a cobertura não equivale à edição integral de James Clear.
 
 ## Apoio
 - [glossary.md](glossary.md) — termos e modelos

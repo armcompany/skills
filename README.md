@@ -12,7 +12,7 @@ This repository is the aggregate distribution catalog; individual source reposit
 | `armsell-sales` | ArmSell category skill; 10 readable book chapters; 2 sources pending text extraction |
 | `armsell-strategy` | ArmSell category skill; 15 unique book chapters |
 | `armsell-leadership` | ArmSell category skill; 8 readable book chapters; 1 source pending text extraction |
-| `armsell-psychology` | ArmSell category skill; 12 unique readable book chapters; 1 source pending text extraction; Nudge coverage partial |
+| `armsell-psychology` | ArmSell category skill; 13 chapters; Atomic Habits based on a Bookey summary; Nudge coverage partial |
 | `armsell-brain` | ArmSell meta-skill; decision map, cross-domain patterns, and framework index |
 | `coding-worker` | Source: `armcompany/arm-coding-worker-skill` |
 | `design-engineering` | Aggregate package |
