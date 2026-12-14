@@ -1,0 +1,39 @@
+# Glossary
+
+- **Alavancagem** — uso de dívida para ampliar exposição e sensibilidade a perdas (Ch 7, Ch 21).
+- **Alocação de capital** — escolha entre reinvestir, comprar, reduzir dívida, recomprar ações ou distribuir caixa (Ch 6, Ch 24).
+- **Amostra** — subconjunto observado usado para inferir algo sobre uma população (Ch 8).
+- **Ativo gerador de caixa** — recurso ou participação que pode produzir entradas, sujeito a risco e custos (Ch 21).
+- **CENTS** — Control, Entry, Need, Time, Scale; dimensões para examinar um modelo de negócio (Ch 4).
+- **Círculo de competência** — limite do que o investidor consegue compreender com confiança suficiente (Ch 24).
+- **Compounding** — crescimento sobre resultados acumulados ao longo do tempo (Ch 25).
+- **Custo de agência** — perda associada a interesses divergentes entre gestores, acionistas ou credores (Ch 6).
+- **Custo de capital** — retorno exigido por financiadores, ajustado ao risco (Ch 6, Ch 13).
+- **Custo de oportunidade** — valor da melhor alternativa abandonada ao escolher (Ch 2).
+- **DCF** — Discounted Cash Flow; estimativa de valor ao descontar caixa futuro (Ch 13).
+- **Diluição** — redução da participação percentual após novas emissões (Ch 5).
+- **Dividend yield** — provento relativo ao preço da ação; não mede sozinho a sustentabilidade do pagamento (Ch 17).
+- **Due diligence** — investigação de evidências, riscos, termos e premissas antes de investir (Ch 5).
+- **Equity** — participação residual dos acionistas após outras reivindicações (Ch 6, Ch 13).
+- **Externalidade** — custo ou benefício de uma ação que recai sobre terceiros sem estar plenamente no preço (Ch 2, Ch 10).
+- **FCFE** — Free Cash Flow to Equity; caixa disponível aos acionistas após reinvestimentos e obrigações de dívida (Ch 13).
+- **Float** — recursos de terceiros temporariamente mantidos por uma operação, como seguros (Ch 24).
+- **FII** — fundo imobiliário negociado em bolsa, com risco, liquidez e distribuição variáveis (Ch 1).
+- **Fluxo de caixa** — entradas e saídas de dinheiro em determinado período (Ch 6, Ch 11, Ch 21).
+- **LBO** — Leveraged Buyout; aquisição financiada em grande parte por dívida (Ch 7).
+- **Margem para erro** — folga entre cenário esperado e limite de perda ou insolvência (Ch 25).
+- **Master Mind** — aliança coordenada de pessoas em torno de objetivo comum (Ch 18, Ch 22).
+- **Mão invisível** — descrição contextual da coordenação de ações individuais por mercados; não é garantia de eficiência universal (Ch 3).
+- **Média** — medida de tendência central que pode ocultar dispersão e valores extremos (Ch 8).
+- **Múltiplo** — relação entre preço ou valor e uma métrica financeira usada para comparação (Ch 13).
+- **PAW / UAW** — *Prodigious Accumulator of Wealth* / *Under Accumulator of Wealth*, rótulos de Stanley e Danko para padrões de acumulação (Ch 16).
+- **Passivo oneroso** — obrigação que exige saídas futuras de caixa (Ch 21).
+- **PEG ratio** — relação entre preço/lucro e crescimento esperado, usada como referência e não regra isolada (Ch 15).
+- **Prêmio de risco** — retorno adicional exigido por assumir incerteza (Ch 13).
+- **Provento** — valor distribuído ao acionista conforme resultados e política da empresa (Ch 17).
+- **Relative Valuation** — estimativa por comparação com ativos semelhantes e ajustes de risco e crescimento (Ch 13).
+- **Small cap** — ação de empresa menor, frequentemente com menor liquidez e maior incerteza (Ch 1).
+- **Tenbagger** — ação que multiplica aproximadamente por dez desde a compra (Ch 15).
+- **Valor intrínseco** — estimativa do valor econômico baseada em caixa e risco, não apenas na cotação (Ch 13, Ch 24).
+- **Valor terminal** — estimativa de valor dos fluxos além do período projetado explicitamente (Ch 13).
+- **VPL / NPV** — valor presente dos fluxos futuros menos o investimento inicial (Ch 6).
