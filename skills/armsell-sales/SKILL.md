@@ -3,7 +3,7 @@ name: armsell-sales
 description: Base de conhecimento de vendas do ArmSell. Use para vendas consultivas, discovery, negociação, influência ética, ofertas, prospecção, pipeline e conversas comerciais.
 ---
 
-# ArmSell — Vendas
+# ArmSell — Sales
 **Corpus catalogado:** 14 entradas | **Obras distintas:** 12 | **Fontes legíveis:** 10 | **Capítulos:** 10 | **Gerado:** 2026-12-14
 
 ## Como usar

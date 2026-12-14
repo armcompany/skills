@@ -3,7 +3,7 @@ name: armsell-finance
 description: Base de conhecimento financeiro do ArmSell. Use ao avaliar investimentos, valuation, finanças corporativas e pessoais, economia, empreendedorismo, dividendos, risco e comportamento financeiro.
 ---
 
-# ArmSell — Finanças
+# ArmSell — Finance
 **Corpus:** 25 obras únicas | **Capítulos:** 25 | **Gerado:** 2026-12-14
 
 ## Como usar

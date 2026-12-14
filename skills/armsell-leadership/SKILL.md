@@ -3,7 +3,7 @@ name: armsell-leadership
 description: Base de conhecimento de liderança do ArmSell. Use para gestão de equipes, comunicação, objetivos, confiança, tomada de decisão, crise, resiliência e execução.
 ---
 
-# ArmSell — Liderança
+# ArmSell — Leadership
 **Corpus catalogado:** 11 entradas | **Obras únicas:** 9 | **Fontes legíveis:** 8 | **Capítulos:** 8 | **Gerado:** 2026-12-14
 
 ## Como usar

@@ -3,7 +3,7 @@ name: armsell-psychology
 description: "Referência prática de psicologia e comportamento baseada em 12 livros do acervo ArmSell. Use para refletir sobre hábitos, decisões, influência, empatia, aprendizagem e responsabilidade, preservando contexto, evidência e autonomia."
 ---
 
-# Psicologia e Comportamento — ArmSell
+# ArmSell — Psychology and Behavior
 
 ## Como usar
 Carregue este índice para localizar uma abordagem; abra o capítulo indicado antes de aplicar um framework. Os capítulos sintetizam os livros e não substituem avaliação clínica, pesquisa primária ou aconselhamento profissional.

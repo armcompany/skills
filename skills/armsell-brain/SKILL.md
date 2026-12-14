@@ -3,7 +3,7 @@ name: armsell-brain
 description: "Hub de decisão para aplicar em conjunto as skills ArmSell de finanças, marketing, vendas, estratégia, liderança e psicologia. Use para enquadrar problemas de negócio, escolher referências e coordenar decisões entre áreas."
 ---
 
-# ArmSell Cérebro
+# ArmSell Brain
 
 Use este hub para identificar a natureza do problema e carregar as skills de domínio indicadas. O hub orienta a navegação; não duplica os capítulos. Quando uma decisão atravessar áreas, consulte cada fonte recomendada e explicite conflitos entre objetivos, evidências e horizontes.
 

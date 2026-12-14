@@ -3,7 +3,7 @@ name: armsell-strategy
 description: Base de conhecimento de estratégia e negócios do ArmSell. Use para competição, inovação, startups, crescimento, operação, liderança, decisões organizacionais e validação de modelos.
 ---
 
-# ArmSell — Estratégia
+# ArmSell — Strategy
 **Corpus:** 18 entradas | **Obras únicas:** 15 | **Capítulos:** 15 | **Fontes legíveis:** 15 | **Gerado:** 2026-12-14
 
 ## Como usar
