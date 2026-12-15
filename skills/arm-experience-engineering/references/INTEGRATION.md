@@ -13,3 +13,5 @@ Copy `enforcement/git-hooks/pre-commit` and `pre-push` into `.git/hooks` or adap
 Templates are in `enforcement/ci/`. Configure the repository's actual build, tests and tool runners. Required check names: `arm/experience-policy`, `arm/skill-compliance`, `arm/design-system`, `arm/visual-validation`, `arm/accessibility`, `arm/performance`, `arm/engineering`, `arm/security`. Branch protection must require all checks, reject stale approvals as appropriate, and protect governance files with CODEOWNERS. An administrator must configure host settings; the package cannot assume permissions.
 
 Do not mark visual/accessibility/performance checks successful unless the configured tool ran on the target platform and emitted current evidence bound to the commit. Missing runtime is failure if policy requires that gate.
+
+After init, copy .arm/experience/EXPERIENCE.template.yaml to .arm/experience.yaml, select product characteristics, and run arm-experience check-discovery before interface work.

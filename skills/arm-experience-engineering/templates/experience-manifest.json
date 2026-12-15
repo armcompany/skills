@@ -1,9 +1,50 @@
 {
   "schemaVersion": 2,
-  "skill": {"id": "arm-experience-engineering", "version": "2.0.0", "distributionHash": "sha256:<hash>"},
-  "change": {"platform": "web", "type": "screen", "commit": "<commit-sha>", "files": [{"path": "src/App.tsx", "sha256": "<hash>"}]},
-  "policy": {"version": 2, "sha256": "<hash>"},
-  "gates": {"discovery": "PASS", "designSystem": "PASS", "visualValidation": "PASS", "accessibility": "PASS", "performance": "PASS", "engineering": "PASS"},
-  "evidence": [{"gate": "visualValidation", "tool": "playwright", "result": "PASS", "commit": "<commit-sha>", "files": ["src/App.tsx"], "report": "reports/visual.json", "sha256": "<report-hash>", "timestamp": "<RFC3339>"}],
-  "result": "PASS"
+  "skill": {
+    "id": "arm-experience-engineering",
+    "version": "2.0.0",
+    "distributionHash": "sha256:<hash>"
+  },
+  "change": {
+    "platform": "web",
+    "type": "screen",
+    "commit": "<commit-sha>",
+    "files": [
+      {
+        "path": "src/App.tsx",
+        "sha256": "<hash>"
+      }
+    ]
+  },
+  "policy": {
+    "version": 2,
+    "sha256": "<hash>"
+  },
+  "gates": {
+    "discovery": "PASS",
+    "designSystem": "PASS",
+    "visualValidation": "PASS",
+    "accessibility": "PASS",
+    "performance": "PASS",
+    "engineering": "PASS"
+  },
+  "evidence": [
+    {
+      "gate": "visualValidation",
+      "tool": "playwright",
+      "result": "PASS",
+      "commit": "<commit-sha>",
+      "files": [
+        "src/App.tsx"
+      ],
+      "report": "reports/visual.json",
+      "sha256": "<report-hash>",
+      "timestamp": "<RFC3339>"
+    }
+  ],
+  "result": "PASS",
+  "discovery": {
+    "path": ".arm/experience.yaml",
+    "sha256": "<sha256>"
+  }
 }

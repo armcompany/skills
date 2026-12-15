@@ -12,6 +12,7 @@
         "targets",
         "product_type",
         "audience",
+        "experience_profile",
         "implementation",
         "architecture",
         "operating_systems",
@@ -22,7 +23,291 @@
         "requirements",
         "design_system",
         "governance"
-      ]
+      ],
+      "properties": {
+        "platform": {
+          "enum": [
+            "web",
+            "mobile",
+            "ios",
+            "android",
+            "desktop"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "product_type": {
+          "enum": [
+            "website",
+            "web_application",
+            "pwa",
+            "mobile_application",
+            "desktop_application",
+            "cross_platform_application",
+            "other"
+          ]
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "experience_profile": {
+          "type": "object",
+          "required": [
+            "archetype",
+            "characteristics",
+            "composition",
+            "motion",
+            "rendering",
+            "shader_effects",
+            "selection_basis",
+            "rationale"
+          ],
+          "properties": {
+            "archetype": {
+              "enum": [
+                "informational",
+                "marketing",
+                "content",
+                "commerce",
+                "productivity",
+                "dashboard",
+                "utility",
+                "immersive",
+                "custom"
+              ]
+            },
+            "characteristics": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "content",
+                  "conversion",
+                  "forms",
+                  "navigation",
+                  "data_visualization",
+                  "media",
+                  "social",
+                  "offline",
+                  "native_hardware",
+                  "spatial_3d",
+                  "scrollytelling",
+                  "other"
+                ]
+              }
+            },
+            "composition": {
+              "enum": [
+                "no-folds",
+                "one-fold",
+                "multiple-folds",
+                "one-screen",
+                "multiple-screens",
+                "mixed"
+              ]
+            },
+            "motion": {
+              "enum": [
+                "none",
+                "minimal",
+                "functional",
+                "expressive",
+                "cinematic"
+              ]
+            },
+            "selection_basis": {
+              "enum": [
+                "user",
+                "existing-design",
+                "discovery"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rendering": {
+              "enum": [
+                "static",
+                "2d",
+                "3d"
+              ]
+            },
+            "shader_effects": {
+              "enum": [
+                "none",
+                "2d",
+                "3d"
+              ]
+            }
+          }
+        },
+        "implementation": {
+          "type": "object",
+          "required": [
+            "strategy",
+            "framework",
+            "stack_existing"
+          ],
+          "properties": {
+            "strategy": {
+              "type": "string"
+            },
+            "framework": {
+              "type": "string"
+            },
+            "stack_existing": {
+              "type": "boolean"
+            }
+          }
+        },
+        "architecture": {
+          "type": "object",
+          "required": [
+            "existing_project",
+            "preserve_existing_patterns"
+          ],
+          "properties": {
+            "existing_project": {
+              "type": "boolean"
+            },
+            "preserve_existing_patterns": {
+              "type": "boolean"
+            },
+            "summary": {
+              "type": "string"
+            }
+          }
+        },
+        "operating_systems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "devices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "native_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "graphics": {
+          "type": "object",
+          "required": [
+            "three_dimensional",
+            "shaders",
+            "adaptive_quality"
+          ],
+          "properties": {
+            "three_dimensional": {
+              "type": "boolean"
+            },
+            "shaders": {
+              "type": "boolean"
+            },
+            "adaptive_quality": {
+              "type": "boolean"
+            }
+          }
+        },
+        "motion": {
+          "type": "object",
+          "required": [
+            "enabled",
+            "complexity"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "complexity": {
+              "enum": [
+                "none",
+                "minimal",
+                "functional",
+                "advanced",
+                "cinematic"
+              ]
+            }
+          }
+        },
+        "requirements": {
+          "type": "object",
+          "required": [
+            "performance",
+            "accessibility",
+            "offline",
+            "distribution",
+            "security",
+            "hardware"
+          ],
+          "properties": {
+            "performance": {
+              "type": "string"
+            },
+            "accessibility": {
+              "type": "string"
+            },
+            "offline": {
+              "type": "boolean"
+            },
+            "distribution": {
+              "type": "string"
+            },
+            "security": {
+              "type": "string"
+            },
+            "hardware": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "design_system": {
+          "type": "object",
+          "required": [
+            "existing"
+          ],
+          "properties": {
+            "existing": {
+              "type": "boolean"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "governance": {
+          "type": "object",
+          "required": [
+            "skill_required",
+            "enforcement"
+          ],
+          "properties": {
+            "skill_required": {
+              "const": true
+            },
+            "enforcement": {
+              "const": "strict"
+            }
+          }
+        }
+      }
     }
   }
 }

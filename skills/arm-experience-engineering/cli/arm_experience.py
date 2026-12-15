@@ -7,7 +7,7 @@ from pathlib import Path
 SKILL_ID='arm-experience-engineering'; VERSION='2.0.0'
 EXIT_FAIL, EXIT_INPUT, EXIT_DEP, EXIT_INFRA = 1,2,3,4
 GATES={'discovery':'discovery','designSystem':'design-system','visualValidation':'visual-validation','accessibility':'accessibility','performance':'performance','engineering':'engineering','security':'security'}
-UI_PATH=re.compile(r'(^|/)(components?|screens?|views?|pages?|ui|design|styles?|theme|navigation|animations?|graphics?|shaders?)(/|$)|\.(tsx?|jsx?|css|scss|sass|less|swift|kt|kts|dart|xml|glsl|metal|wgsl|frag|vert|svg|riv|lottie|storyboard|xib)$',re.I)
+UI_PATH=re.compile(r'(^|/)(components?|screens?|views?|pages?|ui|design|styles?|theme|navigation|animations?|graphics?|shaders?)(/|$)|\.arm/experience\.yaml$|\.(tsx?|jsx?|css|scss|sass|less|swift|kt|kts|dart|xml|glsl|metal|wgsl|frag|vert|svg|riv|lottie|storyboard|xib)$',re.I)
 BACKEND_PATH=re.compile(r'(^|/)(api|server|backend|db|database|migrations?|infra|terraform)(/|$)|\.(sql|prisma)$',re.I)
 UI_SIGNAL=re.compile(r'(<(div|button|view|text|image|canvas|svg)\b|@Composable|SwiftUI|UIView|Jetpack Compose|AnimationController|CustomPainter|@keyframes|\b(animation|transition|navigate|navigation|gesture|shader|material|font-size|padding|margin|background-color)\b)',re.I)
 
@@ -56,6 +56,7 @@ def schema_errors(value, schema, path='$'):
   if 'items' in schema:
    for i,item in enumerate(value): errors.extend(schema_errors(item,schema['items'],f'{path}[{i}]'))
  if isinstance(value,str):
+  if len(value)<schema.get('minLength',0): errors.append(f'{path}: string shorter than minLength')
   if 'pattern' in schema and not re.search(schema['pattern'],value): errors.append(f'{path}: string pattern mismatch')
   if schema.get('format')=='date-time':
    try:
@@ -68,6 +69,33 @@ def validate_against_schema(project, name, value):
  try: schema=json.loads(path.read_text())
  except Exception as e: raise InvalidInput(f'Missing/invalid schema {path}: {e}')
  return schema_errors(value,schema)
+
+def validate_discovery(project, spec_path='.arm/experience.yaml'):
+ path=project/spec_path
+ if not path.is_file(): return [f'missing Platform Discovery specification: {spec_path}']
+ try: value=load_yaml(path)
+ except (MissingDependency,InvalidInput) as e: return [str(e)]
+ errs=validate_against_schema(project,'discovery.schema.json',value)
+ if errs: return errs
+ x=value['experience']; profile=x['experience_profile']; motion=x['motion']; graphics=x['graphics']
+ motion_map={'none':'none','minimal':'minimal','functional':'functional','expressive':'advanced','cinematic':'cinematic'}
+ if motion['enabled'] != (profile['motion']!='none'): errs.append('experience_profile.motion conflicts with motion.enabled')
+ if motion['complexity'] != motion_map[profile['motion']]: errs.append('experience_profile.motion conflicts with motion.complexity')
+ rendering=profile['rendering']; shader_effects=profile['shader_effects']
+ if graphics['three_dimensional'] != (rendering=='3d'): errs.append('experience_profile.rendering conflicts with graphics.three_dimensional')
+ if graphics['shaders'] != (shader_effects!='none'): errs.append('experience_profile.shader_effects conflicts with graphics.shaders')
+ if rendering=='static' and shader_effects!='none': errs.append('static rendering cannot enable shader effects')
+ composition=profile['composition']
+ if x['product_type'] in ['website','web_application','pwa'] and x['platform']!='web': errs.append('web product_type requires web platform')
+ if x['product_type']=='mobile_application' and x['platform'] not in ['mobile','ios','android']: errs.append('mobile_application requires mobile or native mobile platform')
+ if x['product_type']=='desktop_application' and x['platform']!='desktop': errs.append('desktop_application requires desktop platform')
+ if composition in ['no-folds','one-fold','multiple-folds'] and x['platform']!='web': errs.append('fold composition is only valid for web platform')
+ if composition in ['one-screen','multiple-screens'] and x['platform'] not in ['mobile','ios','android']: errs.append('screen composition requires mobile or native mobile platform')
+ if composition=='mixed' and x['platform'] not in ['web','mobile']: errs.append('mixed composition requires web or mobile platform')
+ if 'offline' in profile['characteristics'] and not x['requirements']['offline']: errs.append('offline characteristic requires requirements.offline=true')
+ if 'native_hardware' in profile['characteristics'] and not (x['native_capabilities'] or x['requirements']['hardware']): errs.append('native_hardware characteristic requires a declared native or hardware capability')
+ if 'spatial_3d' in profile['characteristics'] and rendering!='3d': errs.append('spatial_3d characteristic requires 3D rendering')
+ return errs
 
 def validate_policy(project):
  path=project/'.arm/experience-policy.yaml'
@@ -135,6 +163,10 @@ def validate_manifest(project,commit,files,policy):
  if not re.fullmatch(r'sha256:[0-9a-f]{64}',sk.get('distributionHash','')): errs.append('missing valid skill distribution hash')
  elif sk.get('distributionHash')!='sha256:'+actual_skill_hash: errs.append('skill distribution hash mismatch')
  if policy['skill'].get('distribution_hash')!=actual_skill_hash: errs.append('installed skill distribution does not match policy pin')
+ discovery=m.get('discovery',{})
+ discovery_path=project/discovery.get('path','.arm/experience.yaml')
+ if discovery.get('path')!='.arm/experience.yaml' or not discovery_path.is_file() or discovery.get('sha256')!=sha(discovery_path.read_bytes()): errs.append('discovery specification path/hash mismatch')
+ errs.extend(validate_discovery(project))
  c=m.get('change',{})
  if c.get('commit')!=commit: errs.append('manifest is not bound to target commit')
  if c.get('platform') not in policy['scope']['platforms']: errs.append('platform outside policy scope')
@@ -194,9 +226,9 @@ def main(argv=None):
  p=sub.add_parser('init');opts(p);p.add_argument('--force',action='store_true')
  p=sub.add_parser('doctor');opts(p)
  p=sub.add_parser('classify');opts(p);p.add_argument('--base',default='HEAD^');p.add_argument('--head',default='HEAD');p.add_argument('--staged',action='store_true')
- p=sub.add_parser('validate');opts(p);p.add_argument('--platform');p.add_argument('--mode',choices=['strict'],default='strict');p.add_argument('--base',default='HEAD^');p.add_argument('--head',default='HEAD');p.add_argument('--staged',action='store_true')
- for cmd in ['audit','evidence','compliance','report','check-policy','check-design-system','check-performance','check-accessibility','check-visual']:
-  p=sub.add_parser(cmd);opts(p);p.add_argument('--base',default='HEAD^');p.add_argument('--head',default='HEAD');p.add_argument('--platform');p.add_argument('--type',default='screen');p.add_argument('--generate',action='store_true');p.add_argument('--evidence-dir',default='.arm/evidence');p.add_argument('--manifest',default='.arm/experience-manifest.json')
+ p=sub.add_parser('validate');opts(p);p.add_argument('--discovery',default='.arm/experience.yaml');p.add_argument('--platform');p.add_argument('--mode',choices=['strict'],default='strict');p.add_argument('--base',default='HEAD^');p.add_argument('--head',default='HEAD');p.add_argument('--staged',action='store_true')
+ for cmd in ['audit','evidence','compliance','report','check-policy','check-discovery','check-design-system','check-performance','check-accessibility','check-visual']:
+  p=sub.add_parser(cmd);opts(p);p.add_argument('--base',default='HEAD^');p.add_argument('--head',default='HEAD');p.add_argument('--platform');p.add_argument('--spec',default='.arm/experience.yaml');p.add_argument('--type',default='screen');p.add_argument('--generate',action='store_true');p.add_argument('--evidence-dir',default='.arm/evidence');p.add_argument('--manifest',default='.arm/experience-manifest.json')
  a=ap.parse_args(argv); project=Path(a.project).resolve()
  try:
   if a.cmd=='init':
@@ -204,13 +236,14 @@ def main(argv=None):
    if (source/'skill-distribution').is_dir(): source=source/'skill-distribution'
    target=project/'.arm/experience'
    target.mkdir(parents=True,exist_ok=True)
-   for rel in ['cli/arm_experience.py','schemas/experience-policy.schema.json','schemas/compliance-manifest.schema.json','AGENTS.md']:
+   for rel in ['cli/arm_experience.py','schemas/experience-policy.schema.json','schemas/compliance-manifest.schema.json','schemas/discovery.schema.json','AGENTS.md']:
     src=source/rel; dst=target/'AGENTS.template.md' if rel=='AGENTS.md' else target/rel
     if dst.exists() and not a.force: raise InvalidInput(f'{dst} exists; use --force to replace')
     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
    dist=target/'skill-distribution'
    if dist.exists(): shutil.rmtree(dist)
    shutil.copytree(source,dist,ignore=shutil.ignore_patterns('.git','reports','dist','__pycache__','*.pyc'))
+   example=target/'EXPERIENCE.template.yaml';shutil.copy2(source/'templates/platform-discovery.yaml',example)
    pol=source/'.arm/experience-policy.yaml'; dst=project/'.arm/experience-policy.yaml';dst.parent.mkdir(exist_ok=True)
    if dst.exists() and not a.force: raise InvalidInput(f'{dst} exists; use --force to replace')
    shutil.copy2(pol,dst)
@@ -226,6 +259,12 @@ def main(argv=None):
    d=classify(project,a.base,a.head,getattr(a,'staged',False));output(d,a);return EXIT_FAIL if d['status']=='REVIEW_REQUIRED' else 0
   policy=validate_policy(project)
   if a.cmd=='check-policy': output({'result':'PASS','policy_version':policy['version'],'skill':SKILL_ID},a);return 0
+  if a.cmd=='check-discovery':
+   errs=validate_discovery(project,a.spec)
+   if errs: output({'result':'FAIL','errors':errs},a);return EXIT_FAIL
+   commit=git(project,'rev-parse',a.head);c=classify(project,a.base,a.head);files=c['files'] or [a.spec]
+   report={'gate':'discovery','tool':'arm-experience/check-discovery','result':'PASS','commit':commit,'files':files,'timestamp':dt.datetime.now(dt.timezone.utc).isoformat()}
+   output(report,a);return 0
   if a.cmd=='check-design-system':
    errs=check_design(project);output({'result':'FAIL' if errs else 'PASS','errors':errs},a);return EXIT_FAIL if errs else 0
   if a.cmd in ['check-visual','check-performance','check-accessibility']:
@@ -239,6 +278,8 @@ def main(argv=None):
   if a.cmd=='evidence' and a.generate:
    c=classify(project,a.base,a.head)
    if c['status']!='APPLICABLE': raise InvalidInput('Evidence manifest generation requires an applicable, unambiguous UI diff')
+   discovery_errors=validate_discovery(project)
+   if discovery_errors: raise InvalidInput('Platform Discovery failed: '+'; '.join(discovery_errors))
    commit=git(project,'rev-parse',a.head); evidence_dir=project/a.evidence_dir
    reports=[]
    for rp in sorted(evidence_dir.glob('*.json')) if evidence_dir.exists() else []:
@@ -255,13 +296,15 @@ def main(argv=None):
    if missing: raise InvalidInput('Missing normalized, passing tool reports for gates: '+', '.join(missing))
    gate_values={k:('PASS' if GATES[k] in gate_evidence else 'WAIVED') for k in GATES}
    policy_path=project/'.arm/experience-policy.yaml'
-   manifest={'schemaVersion':2,'skill':{'id':SKILL_ID,'version':VERSION,'distributionHash':'sha256:'+distribution_hash(project)},'change':{'platform':a.platform or 'web','type':a.type,'commit':commit,'files':[{'path':f,'sha256':sha((project/f).read_bytes())} for f in c['files']]},'policy':{'version':policy['version'],'sha256':sha(policy_path.read_bytes())},'gates':gate_values,'evidence':reports,'result':'WAIVED' if 'WAIVED' in gate_values.values() else 'PASS'}
+   manifest={'schemaVersion':2,'skill':{'id':SKILL_ID,'version':VERSION,'distributionHash':'sha256:'+distribution_hash(project)},'change':{'platform':a.platform or 'web','type':a.type,'commit':commit,'files':[{'path':f,'sha256':sha((project/f).read_bytes())} for f in c['files']]},'policy':{'version':policy['version'],'sha256':sha(policy_path.read_bytes())},'discovery':{'path':'.arm/experience.yaml','sha256':sha((project/'.arm/experience.yaml').read_bytes())},'gates':gate_values,'evidence':reports,'result':'WAIVED' if 'WAIVED' in gate_values.values() else 'PASS'}
    out=project/a.manifest;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(manifest,indent=2)+'\n')
    output({'result':manifest['result'],'manifest':str(out),'commit':commit,'gates':gate_values},a);return 0
   if a.cmd in ['validate','evidence','compliance']:
    c=classify(project,a.base,a.head,getattr(a,'staged',False))
    if c['status']=='NOT_APPLICABLE': output({'result':'NOT_APPLICABLE','classification':c,'reason':c['reason']},a);return 0
    if c['status']=='REVIEW_REQUIRED': output({'result':'FAIL','classification':c,'error':'classification uncertain; mandatory review required'},a);return EXIT_FAIL
+   discovery_errors=validate_discovery(project,getattr(a,'discovery','.arm/experience.yaml'))
+   if discovery_errors: output({'result':'FAIL','errors':discovery_errors},a);return EXIT_FAIL
    commit=git(project,'rev-parse',a.head)
    if a.platform and a.platform not in policy['scope']['platforms']: raise InvalidInput(f'platform not in policy: {a.platform}')
    errs=validate_manifest(project,commit,c['files'],policy)

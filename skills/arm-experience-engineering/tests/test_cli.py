@@ -9,7 +9,31 @@ class ClassifierTests(unittest.TestCase):
   t=tempfile.TemporaryDirectory(); p=Path(t.name)
   def g(*a): subprocess.run(['git',*a],cwd=p,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
   g('init','-q');g('config','user.email','test@example.com');g('config','user.name','test')
-  (p/'README.md').write_text('base\n');(p/'.arm').mkdir();policy=re.sub(r'distribution_hash: \"[^\"]+\"', 'distribution_hash: \"'+mod.distribution_hash(CLI.parents[1])+'\"', POLICY.read_text());(p/'.arm/experience-policy.yaml').write_text(policy);g('add','.');g('commit','-qm','base');base=subprocess.check_output(['git','rev-parse','HEAD'],cwd=p,text=True).strip()
+  (p/'README.md').write_text('base\n');(p/'.arm').mkdir();(p/'.arm/experience.yaml').write_text('''experience:
+  platform: web
+  targets: [desktop-browser]
+  product_type: website
+  audience: visitors
+  experience_profile:
+    archetype: informational
+    characteristics: [content]
+    composition: no-folds
+    motion: none
+    rendering: static
+    shader_effects: none
+    selection_basis: discovery
+    rationale: static single-view site
+  implementation: {strategy: existing-stack, framework: react, stack_existing: true}
+  architecture: {existing_project: true, preserve_existing_patterns: true}
+  operating_systems: [macos]
+  devices: [desktop]
+  native_capabilities: []
+  graphics: {three_dimensional: false, shaders: false, adaptive_quality: false}
+  motion: {enabled: false, complexity: none}
+  requirements: {performance: budget, accessibility: WCAG, offline: false, distribution: web, security: standard, hardware: []}
+  design_system: {existing: false, source: \"\"}
+  governance: {skill_required: true, enforcement: strict}
+''');policy=re.sub(r'distribution_hash: \"[^\"]+\"', 'distribution_hash: \"'+mod.distribution_hash(CLI.parents[1])+'\"', POLICY.read_text());(p/'.arm/experience-policy.yaml').write_text(policy);g('add','.');g('commit','-qm','base');base=subprocess.check_output(['git','rev-parse','HEAD'],cwd=p,text=True).strip()
   return t,p,g,base
  def commit(self,p,g,base):
   g('add','-A');g('commit','-qm','change');head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=p,text=True).strip();return mod.classify(p,base,head),head
@@ -29,10 +53,16 @@ class ClassifierTests(unittest.TestCase):
   t.cleanup()
  def test_policy_validates(self):
   t,p,g,b=self.repo();self.assertEqual(mod.validate_policy(p)['version'],2);t.cleanup()
+ def test_static_site_profile_allows_no_folds_and_no_motion(self):
+  t,p,g,b=self.repo();self.assertEqual(mod.validate_discovery(p),[]);t.cleanup()
+ def test_motion_profile_mismatch_is_rejected(self):
+  t,p,g,b=self.repo();q=p/'.arm/experience.yaml';q.write_text(q.read_text().replace('motion: {enabled: false, complexity: none}','motion: {enabled: true, complexity: functional}'));self.assertTrue(any('motion conflicts' in e for e in mod.validate_discovery(p)));t.cleanup()
+ def test_fold_profile_rejected_for_mobile(self):
+  t,p,g,b=self.repo();q=p/'.arm/experience.yaml';q.write_text(q.read_text().replace('platform: web','platform: mobile').replace('composition: no-folds','composition: multiple-folds'));self.assertTrue(any('fold composition' in e for e in mod.validate_discovery(p)));t.cleanup()
  def test_tool_reports_generate_commit_bound_manifest(self):
   t,p,g,b=self.repo();(p/'src').mkdir();(p/'src/App.tsx').write_text('export const App = () => <button>Buy</button>');g('add','src/App.tsx');g('commit','-qm','ui');head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=p,text=True).strip();changed=['src/App.tsx'];ev=p/'.arm/evidence';ev.mkdir();stamp=datetime.datetime.now(datetime.timezone.utc).isoformat();
   for gate in mod.GATES.values(): (ev/(gate+'.json')).write_text(json.dumps({'gate':gate,'tool':'verified-test-runner','result':'PASS','commit':head,'files':changed,'timestamp':stamp}))
   result=subprocess.run(['python3',str(CLI),'evidence','--generate','--platform','web','--base',b,'--head',head,'--project',str(p)],capture_output=True,text=True);self.assertEqual(result.returncode,0,result.stderr);errs=mod.validate_manifest(p,head,changed,mod.validate_policy(p));self.assertEqual(errs,[]);report=ev/'discovery.json';report.write_text(report.read_text()+' ');errs=mod.validate_manifest(p,head,changed,mod.validate_policy(p));self.assertTrue(any('hash mismatch' in e for e in errs));t.cleanup()
  def test_init_installs_pinned_distribution(self):
-  t=tempfile.TemporaryDirectory();p=Path(t.name);result=subprocess.run(['python3',str(CLI),'init','--project',str(p)],capture_output=True,text=True);self.assertEqual(result.returncode,0,result.stderr);self.assertEqual(mod.validate_policy(p)['skill']['distribution_hash'],mod.distribution_hash(p));t.cleanup()
+  t=tempfile.TemporaryDirectory();p=Path(t.name);result=subprocess.run(['python3',str(CLI),'init','--project',str(p)],capture_output=True,text=True);self.assertEqual(result.returncode,0,result.stderr);self.assertEqual(mod.validate_policy(p)['skill']['distribution_hash'],mod.distribution_hash(p));self.assertTrue((p/'.arm/experience/EXPERIENCE.template.yaml').exists());t.cleanup()
 if __name__=='__main__':unittest.main()

@@ -32,6 +32,7 @@ jobs:
           python .arm/experience/cli/arm_experience.py classify --project . --base "${{ github.event.pull_request.base.sha || github.event.before }}" --head "${{ github.sha }}" --json .arm/experience-change.json
           state=$(python -c 'import json; print(json.load(open(".arm/experience-change.json"))["status"])')
           if [ "$state" = APPLICABLE ]; then
+            python .arm/experience/cli/arm_experience.py check-discovery --project . --base "${{ github.event.pull_request.base.sha || github.event.before }}" --head "${{ github.sha }}" --json .arm/evidence/discovery.json
             # Configure real project build/test/design-system/browser-or-device/
             # accessibility/performance/security runners here. Each must emit
             # normalized JSON evidence in .arm/evidence/<gate>.json.

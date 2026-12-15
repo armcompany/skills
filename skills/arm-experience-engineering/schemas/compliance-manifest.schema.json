@@ -8,7 +8,8 @@
     "policy",
     "gates",
     "evidence",
-    "result"
+    "result",
+    "discovery"
   ],
   "properties": {
     "schemaVersion": {
@@ -135,6 +136,23 @@
         "NOT_APPLICABLE",
         "WAIVED"
       ]
+    },
+    "discovery": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "const": ".arm/experience.yaml"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

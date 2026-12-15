@@ -1,0 +1,45 @@
+experience:
+  platform: web
+  targets: [desktop-browser, mobile-browser]
+  product_type: website
+  audience: "<audience>"
+  experience_profile:
+    archetype: informational
+    characteristics: [content]
+    composition: no-folds
+    motion: none
+    rendering: static
+    shader_effects: none
+    selection_basis: discovery
+    rationale: "<why these experience characteristics fit the product>"
+  implementation:
+    strategy: existing-stack
+    framework: "<framework>"
+    stack_existing: true
+  architecture:
+    existing_project: true
+    preserve_existing_patterns: true
+    summary: "<architecture>"
+  operating_systems: [ios, android, macos, windows]
+  devices: [phone, tablet, desktop]
+  native_capabilities: []
+  graphics:
+    three_dimensional: false
+    shaders: false
+    adaptive_quality: false
+  motion:
+    enabled: false
+    complexity: none
+  requirements:
+    performance: "<budget and device class>"
+    accessibility: "<standard and accommodations>"
+    offline: false
+    distribution: "<web/store/enterprise>"
+    security: "<constraints>"
+    hardware: []
+  design_system:
+    existing: false
+    source: ""
+  governance:
+    skill_required: true
+    enforcement: strict

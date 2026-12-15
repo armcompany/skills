@@ -1,37 +1,66 @@
 # Platform Discovery Gate
 
-Complete before interface changes. Mark each value known/inferred/unknown and resolve required unknowns. Do not infer platform from language alone.
+Complete this profile before UI changes. Select what the product needs; do not assume that every site needs multiple folds, every app needs multiple screens, or every interface needs animation or advanced graphics. Mark known/inferred values and resolve required unknowns.
+
+## Product and experience profile
+
+Choose one product type: website, web application, PWA, mobile application, desktop application, cross-platform application, or other.
+
+Choose an archetype and one or more characteristics from the schema. Then choose exactly one composition and capability level for each axis:
+
+| Axis | Choices |
+|---|---|
+| Composition | no-folds, one-fold, multiple-folds, one-screen, multiple-screens, mixed |
+| Motion | none, minimal, functional, expressive, cinematic |
+| Rendering | static, 2d, 3d |
+| Shader effects | none, 2d, 3d |
+
+no-folds is valid for a simple site or single view. none means no interface animation; it is a first-class profile. static means no custom 2D/3D/shader rendering. These choices constrain implementation scope and do not remove ordinary platform accessibility behavior.
+
+Save the completed profile as .arm/experience.yaml. A starting example is installed as .arm/experience/EXPERIENCE.template.yaml. Use arm-experience check-discovery to validate its schema and consistency.
+
+## Complete platform discovery
 
 ```yaml
 experience:
-  platform: mobile
-  targets: [ios, android]
-  product_type: application
-  audience: "<audience>"
+  platform: web
+  targets: [desktop-browser, mobile-browser]
+  product_type: website
+  audience: "Public visitors seeking company information"
+  experience_profile:
+    archetype: informational
+    characteristics: [content, navigation]
+    composition: no-folds
+    motion: none
+    rendering: static
+    shader_effects: none
+    selection_basis: discovery
+    rationale: "Single content view; no scroll narrative, custom animation, or rendered graphics required."
   implementation:
-    strategy: cross-platform
-    framework: react-native
+    strategy: existing-stack
+    framework: "<framework>"
     stack_existing: true
   architecture:
     existing_project: true
     preserve_existing_patterns: true
     summary: "<architecture>"
-  operating_systems: [ios, android]
-  devices: [phone, tablet]
-  native_capabilities: [haptics]
+  operating_systems: [macos, windows, ios, android]
+  devices: [phone, tablet, desktop]
+  native_capabilities: []
   graphics:
-    three_dimensional: true
-    adaptive_quality: true
+    three_dimensional: false
+    shaders: false
+    adaptive_quality: false
   motion:
-    enabled: true
-    complexity: advanced
+    enabled: false
+    complexity: none
   requirements:
     performance: "<budget and device class>"
     accessibility: "<standard and accommodations>"
     offline: false
-    distribution: "<store/web/enterprise>"
+    distribution: "<web/store/enterprise>"
     security: "<constraints>"
-    hardware: [haptics]
+    hardware: []
   design_system:
     existing: true
     source: "<tokens/components>"
@@ -40,4 +69,4 @@ experience:
     enforcement: strict
 ```
 
-Required discovery fields also include product type, audience, existing stack and architecture, OS, devices, native APIs, 3D need, animation complexity, performance, accessibility, offline, distribution, security, hardware integration, design system and governing constraints. Resolve uncertainty with the user or project evidence before implementing. Material architectural choices require an ADR. For backend-only work, this gate is not applicable.
+Also identify OS, device classes, native/hardware APIs, 3D/shader needs, animation complexity, performance budgets, accessibility requirements, offline behavior, distribution, security restrictions and existing design system. Do not begin interface implementation until the profile passes check-discovery. An unknown or conflicting profile fails closed and needs clarification or evidence-backed resolution. Existing projects keep their stack and architecture; migration needs explicit authorization. Backend-only changes do not require this gate.

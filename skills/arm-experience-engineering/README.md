@@ -7,6 +7,9 @@ Version 2.0.0. Agent Skill and AECF governance starter for ARM's Web and Mobile 
 ```sh
 python3 cli/arm_experience.py init --project /path/to/project
 cd /path/to/project
+cp .arm/experience/EXPERIENCE.template.yaml .arm/experience.yaml
+# Edit the product/profile choices, then run:
+python3 .arm/experience/cli/arm_experience.py check-discovery
 python3 .arm/experience/cli/arm_experience.py doctor
 python3 .arm/experience/cli/arm_experience.py validate --platform web --base origin/main --head HEAD
 ```

@@ -3,7 +3,7 @@ skill:
   id: arm-experience-engineering
   required: true
   minimum_version: "2.0.0"
-  distribution_hash: "c453f1e759db4164cfa2b383e71d994117a09e5b1d6b09b40bc31b062771a96a"
+  distribution_hash: "631ae645783953d41db0e9ceb387291477d36f4d2da7b7eb73b58f8ac43b37a1"
 enforcement:
   mode: strict
   fail_closed: true

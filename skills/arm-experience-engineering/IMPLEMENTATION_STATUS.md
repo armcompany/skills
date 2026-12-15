@@ -5,7 +5,7 @@ Status is evidence-based. `Implemented` means executable behavior exists and was
 | Capability | Status | Scope / evidence |
 |---|---|---|
 | Skill identity and modular references | Implemented | Agent Skill v2 identity and progressive platform references |
-| Platform Discovery Gate | Partially implemented | Required discovery contract and schema; the CLI does not yet verify a project discovery spec before source changes |
+| Platform Discovery Gate | Partially implemented | CLI validates product type, archetype and characteristics, folds/screens, motion, rendering and shader choices; static/no-fold/no-motion profiles pass, while incompatible combinations fail. Profiles are hashed into compliance manifests. Agent guidance is still needed to enforce temporal ordering before edits. |
 | Web and React Native engineering guidance | Implemented | Platform references, visual motion and accessibility guardrails |
 | iOS, Android, Flutter, KMP guidance | Implemented | Engineering references; not platform runtime-tested here |
 | Experience/screen and fold catalogs | Implemented | IDs and reusable screen contract |
@@ -21,7 +21,7 @@ Status is evidence-based. `Implemented` means executable behavior exists and was
 | Human governance / protected policy administration | Partially implemented | Approval and separation rules are specified; reviewer identity and host permissions must be enforced externally |
 | Desktop | Extension point | Not a priority runtime module |
 | Packaging/distribution | Implemented | Reproducible source ZIP; not signed or published to a registry. pip build remains unverified in this network-restricted environment. |
-| Required end-to-end scenarios | Partially implemented | 8 executable cases cover backend N/A, UI missing evidence, uncertainty review, policy version, pinned init and generated evidence. Platform/device and hosted-branch negative scenarios require adopter CI/repository. |
+| Required end-to-end scenarios | Partially implemented | 11 executable cases cover a static site with no folds/motion, contradictory profiles, backend N/A, UI missing evidence, uncertainty review, policy version, pinned init and generated evidence. Platform/device and hosted-branch negative scenarios require adopter CI/repository. |
 | Trusted pipeline attestations | Not implemented | Define signed provenance adapter per CI and trust root |
 
 Do not present documentation or declarative manifest claims as proof that visual/device validation ran. See [limits](references/GOVERNANCE.md).
