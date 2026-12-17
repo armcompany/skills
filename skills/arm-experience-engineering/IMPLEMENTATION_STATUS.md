@@ -5,7 +5,7 @@ Status is evidence-based. `Implemented` means executable behavior exists and was
 | Capability | Status | Scope / evidence |
 |---|---|---|
 | Skill identity and modular references | Implemented | Agent Skill v2 identity and progressive platform references |
-| Platform Discovery Gate | Partially implemented | CLI validates product type, archetype and characteristics, folds/screens, motion, rendering and shader choices; static/no-fold/no-motion profiles pass, while incompatible combinations fail. Profiles are hashed into compliance manifests. Agent guidance is still needed to enforce temporal ordering before edits. |
+| Platform Discovery Gate | Partially implemented | CLI validates product type, archetype and characteristics, folds/screens, motion, rendering and shader choices; static/no-fold/no-motion profiles pass, while incompatible combinations fail. Profiles are hashed into compliance manifests. Agent guidance reuses existing profiles for routine edits and asks for fuller discovery only when context is new, material, missing, or contradictory. |
 | Web and React Native engineering guidance | Implemented | Platform references, visual motion and accessibility guardrails |
 | iOS, Android, Flutter, KMP guidance | Implemented | Engineering references; not platform runtime-tested here |
 | Experience/screen and fold catalogs | Implemented | IDs and reusable screen contract |

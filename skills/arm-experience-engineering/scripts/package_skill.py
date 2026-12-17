@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 EXCLUDED={'.git','__pycache__','dist'}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',default=None);a=ap.parse_args()
- out=Path(a.output).resolve() if a.output else ROOT/'dist/arm-experience-engineering-2.0.0.zip'
+ out=Path(a.output).resolve() if a.output else ROOT/'dist/arm-experience-engineering-2.1.0.zip'
  out.parent.mkdir(parents=True,exist_ok=True)
  prefix='arm-experience-engineering/'
  with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:

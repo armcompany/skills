@@ -1,6 +1,6 @@
 # Platform Discovery Gate
 
-Complete this profile before UI changes. Select what the product needs; do not assume that every site needs multiple folds, every app needs multiple screens, or every interface needs animation or advanced graphics. Mark known/inferred values and resolve required unknowns.
+Use focused discovery before starting a product or platform, making a material experience change, or when context is missing or contradictory. For routine changes, reuse the existing profile and resolve only unknowns that affect the task. The formal profile and CLI gate below are for projects adopting AECF; other projects do not need to create `.arm/experience.yaml` just to use this skill. Select what the product needs; do not assume that every site needs multiple folds, every app needs multiple screens, or every interface needs animation or advanced graphics.
 
 ## Product and experience profile
 
@@ -17,7 +17,7 @@ Choose an archetype and one or more characteristics from the schema. Then choose
 
 no-folds is valid for a simple site or single view. none means no interface animation; it is a first-class profile. static means no custom 2D/3D/shader rendering. These choices constrain implementation scope and do not remove ordinary platform accessibility behavior.
 
-Save the completed profile as .arm/experience.yaml. A starting example is installed as .arm/experience/EXPERIENCE.template.yaml. Use arm-experience check-discovery to validate its schema and consistency.
+When adopting AECF, save the completed profile as `.arm/experience.yaml`. A starting example is installed as `.arm/experience/EXPERIENCE.template.yaml`. Use `arm-experience check-discovery` to validate its schema and consistency.
 
 ## Complete platform discovery
 
@@ -69,4 +69,4 @@ experience:
     enforcement: strict
 ```
 
-Also identify OS, device classes, native/hardware APIs, 3D/shader needs, animation complexity, performance budgets, accessibility requirements, offline behavior, distribution, security restrictions and existing design system. Do not begin interface implementation until the profile passes check-discovery. An unknown or conflicting profile fails closed and needs clarification or evidence-backed resolution. Existing projects keep their stack and architecture; migration needs explicit authorization. Backend-only changes do not require this gate.
+For a formal AECF profile, identify OS, device classes, native/hardware APIs, 3D/shader needs, animation complexity, performance budgets, accessibility requirements, offline behavior, distribution, security restrictions and existing design system. Run `check-discovery` for the updated profile before implementation. In other projects, resolve only material unknowns before making decisions that depend on them. Existing projects keep their stack and architecture; migration needs explicit authorization. Backend-only changes do not require experience discovery.
