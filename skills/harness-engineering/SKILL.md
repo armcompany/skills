@@ -95,6 +95,22 @@ Mark work `DONE` only after its declared validation passes, with the command out
 - Do not repeat completed work without evidence of regression, and never trust the journal over the current repository.
 - Create only artifacts that carry useful state; empty ceremony weakens the harness.
 
+## Evidence-Guided Recursive Harness Research
+
+Use this method when harness behavior is uncertain, a high-impact task repeats, or an observed failure has several plausible controls. It is an optional research loop; bound the extra runs by expected value.
+
+At the task level, apply **Propose–Probe–Compose**:
+
+1. **Propose:** define a baseline task, fixed model/executor/tool permissions, and observable acceptance criteria. Capture the baseline result. Form a small set of candidate edits to one harness component at a time: system prompt, guardrails, memory, tool guidance, subagents, skills, scripts, or plugins.
+2. **Probe:** rerun the same task under each candidate with other conditions held fixed. Compare deliverables and execution behavior against the criteria. When no ground-truth verifier exists, use behavioral contrasts as directional evidence; they do not prove generalization.
+3. **Compose:** keep only edits with evidence of improvement and no material regression. Verify the composed harness on an independent task before turning task-specific edits into general rules.
+
+At the harness level, persist the adopted configuration, task conditions, observed outcome, and limits of the evidence. Promote a lesson to the durable Harness only when it is reusable and supported by evidence; do not preserve candidate edits or one-off noise as policy.
+
+Use **parallel recursion** to explore multiple candidates broadly, or **sequential recursion** to carry each refinement and its evidence into the next step. Cap the number of candidates and iterations, isolate evaluation data from agent access, and never send confidential project context to external benchmarks.
+
+This adapts the method in [Harness²](https://github.com/google-research/harness2) and its [research paper](https://arxiv.org/abs/2610.14224); it does not require installing or running that benchmark framework.
+
 ## Output Shapes
 
 For a harness audit, return:
